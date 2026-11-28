@@ -70,6 +70,11 @@ controller's voltage regulator. The call returns immediately; the BLE transfer
 runs in the background like other commands, and the painted frame is remembered,
 restored across restarts and re-asserted by the state enforcer.
 
+All pixel services (`set_pixels`, `set_pixel_range`, `save_pattern`,
+`delete_pattern`) declare a `target` in `services.yaml`, so Developer Tools
+and the automation editor show an entity picker pre-filtered to the
+integration's `light` entities - no manual `entity_id` in YAML needed.
+
 ```yaml
 service: ideal_led.set_pixels
 target:
