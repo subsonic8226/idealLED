@@ -206,6 +206,24 @@ lovelace:
       filename: dashboards/ideal_led.yaml
 ```
 
+### Pixel pattern dashboard (102 LEDs)
+
+`examples/dashboard_pixel_102.yaml` is a dashboard for painting pixel patterns on
+a 102-LED strip (LEDs 0-101), hardcoded to 102 LEDs:
+
+- Quick-pattern buttons that paint the whole strip with one tap (rainbow,
+  Christmas, police blue/red flash, all off) via `ideal_led.set_pixels`.
+- A range painter: choose first/last LED, mode, speed and colour, then
+  **„Bereich malen“** — this runs the script `ideal_led_paint_from_inputs`,
+  which reads the `input_number`/`input_select` helpers defined in
+  `examples/pixel_102_inputs.yaml` and calls `ideal_led.set_pixel_range`.
+
+Setup: copy `examples/pixel_102_inputs.yaml` into `configuration.yaml` (top-level
+`input_number:`/`input_select:`/`script:` keys), import the dashboard the same
+way as above (raw configuration editor, copy & paste — the UI has no file
+upload), and replace the `light.my_ideal_led` placeholder with your device's
+light entity.
+
 ## Other tools
 
 There are a few other tools in this repo that might help you improve support or test your own lights.

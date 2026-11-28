@@ -1,0 +1,76 @@
+# Helper + Skript für das Pixel-Dashboard (examples/dashboard_pixel_102.yaml),
+# hartkodiert auf 102 LEDs (0-101).
+#
+# Übernehmen: Inhalt in die configuration.yaml kopieren (Top-Level-Keys
+# `input_number:`, `input_select:` und `script:` sind direkt dort gültig).
+#
+# PLATZHALTER: `light.my_ideal_led` durch die Entity-ID deines Geräts ersetzen
+# (Einstellungen -> Geräte & Dienste -> iDeal LED). Gerät "My LED" -> light.my_led.
+
+input_number:
+  ideal_led_from:
+    name: Erste LED
+    min: 0
+    max: 101
+    initial: 0
+    mode: slider
+    icon: mdi:led-on
+  ideal_led_to:
+    name: Letzte LED
+    min: 0
+    max: 101
+    initial: 101
+    mode: slider
+    icon: mdi:led-off
+  ideal_led_speed:
+    name: Speed (fade/flash)
+    min: 1
+    max: 100
+    initial: 50
+    mode: slider
+    icon: mdi:speedometer
+
+input_select:
+  ideal_led_mode:
+    name: Modus
+    options: [solid, fade, flash]
+    initial: solid
+    icon: mdi:play-circle
+  # Format "Name:R,G,B" - das Skript parsed die RGB-Werte heraus.
+  ideal_led_color:
+    name: Farbe
+    initial: "Rot:255,0,0"
+    icon: mdi:palette
+    options:
+      - "Rot:255,0,0"
+      - "Orange:255,127,0"
+      - "Gelb:255,255,0"
+      - "Grün:0,255,0"
+      - "Türkis:0,255,255"
+      - "Blau:0,0,255"
+      - "Lila:127,0,255"
+      - "Pink:255,0,255"
+      - "Weiß:255,255,255"
+      - "Warmweiß:255,180,90"
+      - "Schwarz:0,0,0"
+
+script:
+  ideal_led_paint_from_inputs:
+    alias: "iDeal LED: Bereich aus Dashboard-Eingaben malen"
+    description: >-
+      Malt den LED-Bereich input_number.ideal_led_from bis .ideal_led_to mit der
+      Farbe aus input_select.ideal_led_color (102 LEDs, 0-basiert).
+    icon: mdi:paint
+    sequence:
+      - alias: Bereich malen
+        service: ideal_led.set_pixel_range
+        target:
+          entity_id: light.my_ideal_led # PLATZHALTER anpassen
+        data:
+          from: "{{ states('input_number.ideal_led_from') | int }}"
+          to: "{{ states('input_number.ideal_led_to') | int }}"
+          color: "{{ states('input_select.ideal_led_color').split(':')[1].split(',') | map('int') | list }}"
+          mode: "{{ states('input_select.ideal_led_mode') }}"
+          speed: "{{ states('input_number.ideal_led_speed') | int }}"
+          pixel_count: 102
+          rle: true

@@ -1,0 +1,119 @@
+# Pixel-Muster-Dashboard für die ideal_led-Integration, hartkodiert auf 102 LEDs
+# (LEDs 0-101). Fork subsonic8226/idealLED.
+#
+# Voraussetzungen:
+#   1. Helper + Skript aus examples/pixel_102_inputs.yaml in die configuration.yaml
+#      übernehmen (input_number/input_select/script).
+#   2. PLATZHALTER anpassen: light.my_ideal_led -> Entity-ID deines Geräts
+#      (Gerät "My LED" -> light.my_led; siehe Einstellungen -> Geräte & Dienste).
+#
+# Import in der UI (kein Datei-Upload, nur Copy & Paste):
+#   Einstellungen -> Dashboards -> "Dashboard erstellen" -> öffnen ->
+#   Stift (bearbeiten) -> "..." oben rechts -> "Roh-Konfigurationseditor" ->
+#   diese Datei komplett einfügen -> Speichern -> "In der Seitenleiste anzeigen".
+#
+# Hinweis: `perform-action` in den tap_action-Blöcken braucht HA >= 2024.8.
+# Auf älteren Versionen stattdessen: action: call-service + service: <name>.
+
+title: iDeal LED Pixel (102)
+views:
+  - title: Muster
+    cards:
+      - type: markdown
+        content: >-
+          **Pixelmodus (102 LEDs, 0-101).** Quick-Pattern unten malen die ganze
+          Kette auf einen Tap. Für eigene Muster: Bereich (Erste/Letzte LED), Modus,
+          Speed und Farbe wählen, dann **„Bereich malen“** drücken.
+          Feinere Muster (mehrere Segmente auf einmal) über Developer Tools ->
+          Services -> `ideal_led.set_pixels` oder das Skript
+          `ideal_led_paint_segments` (siehe `ha_scripts_ideal_led.yaml`).
+          Achtung: `light.my_ideal_led` oben ersetzen!
+      - type: light
+        entity: light.my_ideal_led
+        name: LED-Kette (An/Aus, Helligkeit, Effekt)
+      - type: entities
+        title: Bereich wählen
+        entities:
+          - input_number.ideal_led_from
+          - input_number.ideal_led_to
+          - input_select.ideal_led_mode
+          - input_number.ideal_led_speed
+          - input_select.ideal_led_color
+      - type: button
+        name: Bereich malen
+        icon: mdi:paint
+        tap_action:
+          action: perform-action
+          perform_action: script.ideal_led_paint_from_inputs
+      - type: horizontal-stack
+        title: Quick-Pattern
+        cards:
+          - type: button
+            name: Regenbogen
+            icon: mdi:looks
+            tap_action:
+              action: perform-action
+              perform_action: ideal_led.set_pixels
+              target:
+                entity_id: light.my_ideal_led
+              data:
+                pixel_count: 102
+                rle: true
+                pixels:
+                  - {from: 0, to: 16, color: [255, 0, 0]}
+                  - {from: 17, to: 33, color: [255, 127, 0]}
+                  - {from: 34, to: 50, color: [255, 255, 0]}
+                  - {from: 51, to: 67, color: [0, 255, 0]}
+                  - {from: 68, to: 84, color: [0, 0, 255]}
+                  - {from: 85, to: 101, color: [127, 0, 255]}
+          - type: button
+            name: Weihnachten
+            icon: mdi:pine-tree
+            tap_action:
+              action: perform-action
+              perform_action: ideal_led.set_pixels
+              target:
+                entity_id: light.my_ideal_led
+              data:
+                pixel_count: 102
+                rle: true
+                pixels:
+                  - {from: 0, to: 16, color: [255, 0, 0]}
+                  - {from: 17, to: 33, color: [0, 200, 0]}
+                  - {from: 34, to: 50, color: [255, 0, 0]}
+                  - {from: 51, to: 67, color: [0, 200, 0]}
+                  - {from: 68, to: 84, color: [255, 0, 0]}
+                  - {from: 85, to: 101, color: [0, 200, 0]}
+      - type: horizontal-stack
+        cards:
+          - type: button
+            name: Polizei (blau/rot)
+            icon: mdi:car-emergency
+            tap_action:
+              action: perform-action
+              perform_action: ideal_led.set_pixels
+              target:
+                entity_id: light.my_ideal_led
+              data:
+                pixel_count: 102
+                rle: true
+                pixels:
+                  - {from: 0, to: 16, color: [0, 0, 255], mode: flash, speed: 80}
+                  - {from: 17, to: 33, color: [255, 0, 0], mode: flash, speed: 80}
+                  - {from: 34, to: 50, color: [0, 0, 255], mode: flash, speed: 80}
+                  - {from: 51, to: 67, color: [255, 0, 0], mode: flash, speed: 80}
+                  - {from: 68, to: 84, color: [0, 0, 255], mode: flash, speed: 80}
+                  - {from: 85, to: 101, color: [255, 0, 0], mode: flash, speed: 80}
+          - type: button
+            name: Alles aus
+            icon: mdi:lightbulb-off
+            tap_action:
+              action: perform-action
+              perform_action: ideal_led.set_pixels
+              target:
+                entity_id: light.my_ideal_led
+              data:
+                pixel_count: 102
+                rle: true
+                pixels:
+                  - {from: 0, to: 101, color: [0, 0, 0]}
