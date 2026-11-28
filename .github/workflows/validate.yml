@@ -16,13 +16,17 @@ jobs:
         uses: hacs/action@main
         with:
           category: integration
+          # topics/issues are only required for the HACS default catalog;
+          # this repo is added as a custom repository. Enable Issues and add
+          # the topics "home-assistant"/"hacs" in the repo settings to drop this.
+          ignore: "topics issues"
 
   hassfest:
     name: Home Assistant hassfest
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: homeassistant/actions/hassfest@master
+      - uses: home-assistant/actions/hassfest@master
 
   lint:
     name: YAML/JSON/Python lint
