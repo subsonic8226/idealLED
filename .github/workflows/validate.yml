@@ -1,0 +1,62 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  hacs:
+    name: HACS repository validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: HACS action
+        uses: hacs/action@main
+        with:
+          category: integration
+
+  hassfest:
+    name: Home Assistant hassfest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: homeassistant/actions/hassfest@master
+
+  lint:
+    name: YAML/JSON/Python lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install PyYAML
+        run: pip install pyyaml
+      - name: All YAML and JSON files must parse
+        run: |
+          python - <<'PY'
+          import json
+          import pathlib
+          import sys
+
+          import yaml
+
+          errors = []
+          for path in sorted(pathlib.Path(".").rglob("*")):
+              if ".git" in path.parts or not path.is_file():
+                  continue
+              try:
+                  if path.suffix in (".yaml", ".yml"):
+                      yaml.safe_load(path.read_text(encoding="utf-8"))
+                  elif path.suffix == ".json":
+                      json.loads(path.read_text(encoding="utf-8"))
+              except Exception as exc:
+                  errors.append(f"{path}: {exc}")
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          PY
+      - name: Python files compile
+        run: python -m compileall -q custom_components idealled_controller.py aes_decrypt.py
