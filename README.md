@@ -173,6 +173,39 @@ Notes:
   exact, verified byte layout of the original demo script.
 - Bulk paint has only been verified on TYPE2 controllers.
 
+### Example dashboard
+
+`examples/dashboard_ideal_led.yaml` is a ready-made Lovelace dashboard (light card,
+effect speed slider, pattern dropdown, pattern name and save/delete buttons) for
+your strips. The HA UI has no file upload for dashboards, so the import is
+copy & paste:
+
+1. **Settings → Dashboards → Create dashboard** (top right), give it a title.
+2. Open the new dashboard → pencil icon (**Edit dashboard**) → **⋮ (top right) →
+   Raw configuration editor**.
+3. Paste the whole file, click **Save**, close the editor, and enable
+   **Show in sidebar**.
+4. Replace the placeholder entity IDs (`light.my_ideal_led`,
+   `select.my_ideal_led_pattern`, `number.my_ideal_led_effect_speed`,
+   `text.my_ideal_led_pattern_name`, `button.my_ideal_led_save_pattern`,
+   `button.my_ideal_led_delete_pattern`) with the entities of your device
+   (Settings → Devices & Services → iDeal LED). For a device named "My LED"
+   they are `light.my_led`, `select.my_led_pattern`, etc.
+
+Alternative for YAML-mode users: copy the file to `config/dashboards/ideal_led.yaml`
+and register it in `configuration.yaml`:
+
+```yaml
+lovelace:
+  dashboards:
+    ideal-led:
+      mode: yaml
+      title: iDeal LED
+      icon: mdi:led-strip-variant
+      show_in_sidebar: true
+      filename: dashboards/ideal_led.yaml
+```
+
 ## Other tools
 
 There are a few other tools in this repo that might help you improve support or test your own lights.

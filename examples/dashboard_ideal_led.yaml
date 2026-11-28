@@ -1,0 +1,60 @@
+# Beispiel-Dashboard (Lovelace) für die ideal_led-Integration (Fork subsonic8226/idealLED).
+#
+# Import in der UI (Storage-Modus, Standard):
+#   1. Einstellungen -> Dashboards -> oben rechts "Dashboard erstellen", Titel vergeben.
+#   2. Neues Dashboard öffnen -> Stift (Dashboard bearbeiten) -> oben rechts "..." ->
+#      "Roh-Konfigurationseditor".
+#   3. Diese Datei komplett kopieren und einfügen, dann "Speichern" und Editor schließen.
+#   4. Über den Schalter "In der Seitenleiste anzeigen" ins Menü legen.
+#   (Es gibt keinen Datei-Upload – im UI wird immer kopiert & eingefügt.)
+#
+# Alternative (YAML-Modus): Datei nach config/dashboards/ideal_led.yaml kopieren und in
+# configuration.yaml eintragen:
+#   lovelace:
+#     dashboards:
+#       ideal-led:
+#         mode: yaml
+#         title: iDeal LED
+#         icon: mdi:led-strip-variant
+#         show_in_sidebar: true
+#         filename: dashboards/ideal_led.yaml
+#
+# WICHTIG: Die Platzhalter-Entity-IDs unten an dein Gerät anpassen!
+# Gerät z. B. "My LED" -> light.my_led, select.my_led_pattern, number.my_led_effect_speed,
+# text.my_led_pattern_name, button.my_led_save_pattern, button.my_led_delete_pattern.
+# Eigene IDs findest du unter: Einstellungen -> Geräte & Dienste -> iDeal LED -> Entities.
+
+title: iDeal LED
+views:
+  - title: LED
+    cards:
+      - type: markdown
+        content: >-
+          **Entity-IDs anpassen:** `light.my_ideal_led` und die Pattern-Entities
+          durch die deines Geräts ersetzen (siehe Kommentar oben).
+          Pixel-Bereiche malst du am einfachsten über Developer Tools -> Services
+          (`ideal_led.set_pixel_range` / `ideal_led.set_pixels`) oder mit den
+          Skripten aus `ha_scripts_ideal_led.yaml`.
+      - type: light
+        entity: light.my_ideal_led
+        name: LED-Kette
+      - type: entities
+        title: Effekt & Pattern
+        entities:
+          - select.my_ideal_led_pattern # gespeichertes Pattern anwenden (Dropdown)
+          - number.my_ideal_led_effect_speed # Effekt-Speed (Slider)
+      - type: entities
+        title: Pattern-Name
+        entities:
+          - text.my_ideal_led_pattern_name
+      - type: horizontal-stack
+        title: Pattern speichern / löschen
+        cards:
+          - type: button
+            entity: button.my_ideal_led_save_pattern
+            name: Speichern
+            icon: mdi:content-save
+          - type: button
+            entity: button.my_ideal_led_delete_pattern
+            name: Löschen
+            icon: mdi:delete
