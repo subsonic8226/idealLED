@@ -5,6 +5,10 @@ set_pixels:
     "collections" protocol). The strip then shows your custom pattern instead
     of an effect. Colour channels are limited to 5 bits internally to protect
     the controller.
+  target:
+    entity:
+      integration: ideal_led
+      domain: light
   fields:
     pixels:
       name: Pixels
@@ -70,6 +74,10 @@ save_pattern:
     list as "Pattern: <name>" and can be applied through the effect dropdown,
     scenes or automations. Without pixels, the currently painted framebuffer
     is saved. Saving itself sends nothing to the strip.
+  target:
+    entity:
+      integration: ideal_led
+      domain: light
   fields:
     name:
       name: Name
@@ -135,6 +143,10 @@ delete_pattern:
   description: >-
     Delete a named pixel pattern from the registry. Scenes or effects that
     still reference the pattern can no longer apply it afterwards.
+  target:
+    entity:
+      integration: ideal_led
+      domain: light
   fields:
     name:
       name: Name
@@ -150,6 +162,10 @@ set_pixel_range:
     Paint a single LED range with one colour, mode and speed. Flat fields with
     selectors, so this renders as a proper form in Developer Tools and the
     automation editor (unlike the list-based set_pixels).
+  target:
+    entity:
+      integration: ideal_led
+      domain: light
   fields:
     from:
       name: First LED
