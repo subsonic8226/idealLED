@@ -2,8 +2,9 @@
 > controllers give no state feedback and can switch themselves on, or miss a
 > command over a weak BLE link. The light remembers the last state HA asked for
 > (restored across restarts) and re-sends it every `resend_interval` seconds
-> (integration options, default 120, 0 disables), retrying with backoff on
-> failure. On/off calls return immediately and the BLE work runs in the
+> (per device: each config entry has its own options, default 120, 0 disables —
+> Settings → Devices & Services → iDeal LED → device → Configure), retrying
+> with backoff on failure. On/off calls return immediately and the BLE work runs in the
 > background. The `in_sync`, `last_confirmed` and `consecutive_failures`
 > attributes show whether the device acknowledged the last send.
 >
