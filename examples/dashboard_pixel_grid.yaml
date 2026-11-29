@@ -1,0 +1,83 @@
+# Dynamisches Pro-LED-Pixel-Grid für die ideal_led-Integration – komplett OHNE Helper.
+#
+# Benötigt zwei HACS-Frontend-Karten (HACS -> Frontend -> installieren, HA neu starten;
+# Lovelace-Ressourcen werden meist automatisch hinzugefügt, sonst manuell als type: module):
+#   - custom-cards/button-card        -> /hacsfiles/button-card/button-card.js
+#   - iantrich/config-template-card   -> /hacsfiles/config-template-card/config-template-card.js
+#
+# Eine einzige YAML-Stelle beim Import: `entities:` der Grid-Card auf deine Kette
+# setzen (z. B. light.my_led für Gerät "My LED"). Danach alles ohne YAML-Edit:
+#   - LED-Anzahl kommt dynamisch aus dem Attribut pixel_count der Kette (Fallback 102).
+#   - Farbe wählen: Color-Picker der light-Card oben (setzt hs_color der Kette);
+#     das Grid konvertiert HS -> RGB in JS. Achtung: Tippen auf die light-Card färbt
+#     erst die ganze Kette solid – danach LEDs einzeln antippen.
+#   - Tempo: Attribut effect_speed der Kette (Speed-Slider der Integration, Fallback 50).
+#   - Modus: fest in der Card unten (z. B. 'solid') – für dynamischen Modus bräuchte
+#     man doch einen Helper (input_select).
+#   - Zellfarbe = aktueller Stand aus dem Attribut pixels (rrggbb pro LED, kommasepariert).
+#
+# Import: Dashboard erstellen -> bearbeiten -> "..." -> Roh-Konfigurationseditor ->
+# einfügen -> Speichern. perform-action braucht neuere button-card-Versionen;
+# ältere: action: call-service + service:.
+
+title: iDeal LED – Pixel-Grid
+views:
+  - title: LEDs
+    cards:
+      - type: light
+        entity: light.my_ideal_led # EINMALIG ANPASSEN: deine Kette
+        name: Kette (An/Aus, Helligkeit, Farbe wählen)
+      - type: custom:config-template-card
+        entities:
+          - light.my_ideal_led # EINMALIG ANPASSEN: gleiche Kette wie oben
+        card:
+          type: grid
+          columns: 17
+          square: true
+          cards: |-
+            ${
+              const strip = entities[0]; // Kette aus entities oben
+              const st = states[strip];
+              const count = st ? (Number(st.attributes.pixel_count) || 102) : 102;
+              const px = st && st.attributes.pixels ? st.attributes.pixels.split(',') : [];
+              const hs = (st && st.attributes.hs_color) || [0, 100]; // [h 0-360, s 0-100]
+              const speed = (st && Number(st.attributes.effect_speed)) || 50;
+              const mode = 'solid'; // Modus fest vorgegeben (solid/fade/flash)
+              function hsToRgb(h, s) {
+                s /= 100;
+                const f = (n) => {
+                  const k = (n + h / 60) % 6;
+                  return Math.round(255 * (1 - s * Math.max(0, Math.min(k, 4 - k, 1))));
+                };
+                return [f(5), f(3), f(1)];
+              }
+              const col = hsToRgb(hs[0], hs[1]);
+              const cards = [];
+              for (let i = 0; i < count; i++) {
+                cards.push({
+                  type: 'custom:button-card',
+                  show_icon: false,
+                  show_name: true,
+                  name: String(i),
+                  aspect_ratio: '1/1',
+                  tap_action: {
+                    action: 'perform-action',
+                    perform_action: 'ideal_led.set_pixels',
+                    target: { entity_id: strip },
+                    data: {
+                      pixel_count: count,
+                      rle: true,
+                      pixels: [{ led: i, color: col, mode: mode, speed: speed }],
+                    },
+                  },
+                  styles: {
+                    card: [
+                      'background-color: #' + (px[i] || '000000') + ';',
+                      'color: #ffffff;',
+                      'border-radius: 4px;',
+                    ],
+                  },
+                });
+              }
+              return cards;
+            }

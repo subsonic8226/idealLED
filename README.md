@@ -224,27 +224,29 @@ way as above (raw configuration editor, copy & paste — the UI has no file
 upload), and replace the `light.my_ideal_led` placeholder with your device's
 light entity.
 
-### Dynamic per-LED pixel grid (custom cards, no YAML edit needed)
+### Dynamic per-LED pixel grid (custom cards, no helpers needed)
 
-`examples/dashboard_pixel_102_buttoncard.yaml` renders a per-LED grid with
-**HACS frontend cards `custom-cards/button-card` + `iantrich/config-template-card`**:
-one JS loop generates one button per LED; tapping a cell paints exactly that LED
-via `ideal_led.set_pixels` (`pixels: [{led: i, color, mode, speed}]`).
+`examples/dashboard_pixel_grid.yaml` renders a per-LED grid with **HACS frontend
+cards `custom-cards/button-card` + `iantrich/config-template-card`** — completely
+without helper entities:
 
-- **Dynamic LED count:** the grid reads the selected strip's `pixel_count`
-  attribute (fallback 102) — a 60-LED strip renders 60 cells, `pixel_count` in
-  the service call adapts too. Cell colours show the strip's live `pixels`
-  attribute (rrggbb per LED).
-- **No YAML edit to pick the strip:** create a dropdown helper
-  `input_select.ideal_led_strip` via Settings → Helpers (options = your
-  `light.*` entity IDs); the card targets whichever entity is selected.
-  Colour/mode/speed come from `input_select.ideal_led_one_color` /
-  `ideal_led_mode` / `input_number.ideal_led_speed` (also UI-creatable helpers,
-  see `examples/pixel_102_inputs.yaml` for the palette format `Name:R,G,B`).
+- One JS loop generates one button per LED; tapping a cell paints exactly that
+  LED via `ideal_led.set_pixels` (`pixels: [{led: i, color, mode, speed}]`).
+- **LED count is dynamic**: read from the strip's `pixel_count` attribute
+  (fallback 102). Cell colours show the strip's live `pixels` attribute.
+- **Colour without helper**: use the colour wheel of the `light` card on the
+  same view — it sets the strip's `hs_color` attribute, which the grid converts
+  HS → RGB in JS. **Speed** comes from the strip's `effect_speed` attribute
+  (the integration's speed slider). **Mode** is set once in the card config
+  (e.g. `solid`).
+- The only YAML edit is at import: set `entities:` of the grid card to your
+  strip (e.g. `light.my_led`). For several strips, add one grid per strip (or a
+  dropdown helper `input_select.ideal_led_strip` as the entity source to switch
+  without editing YAML).
 - Requires the two HACS cards installed as Lovelace resources (see file header).
 
-Notes: standard cards have no per-row colour picker, so the colour comes from a
-palette dropdown. Blueprints cannot create dashboards or helper entities, only
+Notes: standard cards have no per-row colour picker; the light card's wheel is
+used instead. Blueprints cannot create dashboards or helper entities, only
 automations/scripts.
 
 ## Other tools
