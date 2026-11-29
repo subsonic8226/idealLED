@@ -32,7 +32,7 @@ views:
           - light.my_ideal_led # EINMALIG ANPASSEN: gleiche Kette wie oben
         card:
           type: grid
-          columns: 17
+          columns: 10 # bei 102 LEDs ~10 Spalten -> gut tappbare Zellen (anpassbar)
           square: true
           cards: |-
             ${ (() => {
@@ -76,7 +76,14 @@ views:
                   card: [
                     'background-color: #' + (px[i] || '000000') + ';',
                     'color: #ffffff;',
-                    'border-radius: 4px;',
+                    'border-radius: 6px;',
+                    'padding: 0;',
+                    'min-height: 0;',
+                  ],
+                  name: [
+                    'font-size: 11px;',
+                    'padding: 2px;',
+                    'line-height: 1;',
                   ],
                 },
               }));
