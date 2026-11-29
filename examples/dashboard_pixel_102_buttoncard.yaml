@@ -1,39 +1,43 @@
-# Optionale Alternative zum generierten Pro-LED-Dashboard
-# (examples/dashboard_pixel_102_leds.yaml): dynamisches Pixel-Grid OHNE 102 Helper.
+# Dynamisches Pixel-Grid für die ideal_led-Integration – OHNE 102 Helper, OHNE YAML-Edit.
 #
-# Benötigt zwei HACS-Frontend-Karten (HACS -> Frontend -> installieren, HA neu starten,
-# Lovelace-Ressourcen werden meist automatisch hinzugefügt):
-#   - custom-cards/button-card        (custom:button-card)
-#   - iantrich/config-template-card   (custom:config-template-card)
-# Ressourcen manuell: /hacsfiles/button-card/button-card.js und
-#   /hacsfiles/config-template-card/config-template-card.js, beide type: module.
+# Benötigt zwei HACS-Frontend-Karten (HACS -> Frontend -> installieren, HA neu starten;
+# Lovelace-Ressourcen werden meist automatisch hinzugefügt, sonst manuell als type: module):
+#   - custom-cards/button-card        -> /hacsfiles/button-card/button-card.js
+#   - iantrich/config-template-card   -> /hacsfiles/config-template-card/config-template-card.js
 #
-# Helper: nur noch EINE Farbquelle + Modus + Speed nötig, z. B. aus
-# examples/pixel_102_inputs.yaml: input_select.ideal_led_one_color (Palette "Name:R,G,B"),
-# input_select.ideal_led_mode, input_number.ideal_led_speed.
-# PLATZHALTER: light.my_ideal_led durch die Entity-ID deines Geräts ersetzen.
+# Helper (alle bequem per UI anlegbar: Einstellungen -> Helper, keine YAML nötig):
+#   - input_select.ideal_led_strip      Dropdown: Optionen = deine light-Entity-IDs
+#                                         (z. B. light.my_led, light.wohnzimmer_led)
+#   - input_select.ideal_led_one_color  Farbpalette "Name:R,G,B" (z. B. aus pixel_102_inputs.yaml)
+#   - input_select.ideal_led_mode       solid / fade / flash
+#   - input_number.ideal_led_speed      1-100
 #
-# Funktionsweise: config-template-card rendert per JS-Schleife 102 button-cards.
-# Tippen auf eine LED malt genau diese LED (led: i) mit der aktuell gewählten
-# Farbe / Modus / Tempo via ideal_led.set_pixels. Die Button-Farbe zeigt den
-# aktuellen Stand aus dem Attribut `pixels` der Light-Entity (rrggbb pro LED).
+# Dynamisch:
+#   - LED-Anzahl kommt aus dem Attribut pixel_count der gewählten Kette
+#     (Fallback 102) – Grid und set_pixels-pixel_count passen sich automatisch an.
+#   - Kette wechseln = anderer Eintrag im Dropdown input_select.ideal_led_strip,
+#     kein YAML-Edit.
+#   - Tippen auf eine LED malt genau diese LED (led: i) mit gewählter Farbe/Modus/Tempo.
+#   - Zellfarbe = aktueller Stand aus dem Attribut pixels der Kette (rrggbb pro LED).
 #
-# Hinweis: button-card nutzt perform-action ab neueren Versionen; auf älteren
-# action: call-service + service: verwenden.
+# Import: Dashboard erstellen -> bearbeiten -> "..." -> Roh-Konfigurationseditor ->
+# einfügen -> Speichern. perform-action braucht neuere button-card-Versionen;
+# ältere: action: call-service + service:.
 
-title: iDeal LED – Pixel-Grid (button-card)
+title: iDeal LED – Pixel-Grid
 views:
   - title: LEDs
     cards:
       - type: entities
-        title: Farbe / Modus / Tempo wählen, dann LED antippen
+        title: Kette + Farbe / Modus / Tempo wählen, dann LED antippen
         entities:
+          - input_select.ideal_led_strip
           - input_select.ideal_led_one_color
           - input_select.ideal_led_mode
           - input_number.ideal_led_speed
       - type: custom:config-template-card
         entities:
-          - light.my_ideal_led
+          - input_select.ideal_led_strip
           - input_select.ideal_led_one_color
           - input_select.ideal_led_mode
           - input_number.ideal_led_speed
@@ -43,13 +47,15 @@ views:
           square: true
           cards: |-
             ${
-              const strip = 'light.my_ideal_led'; // PLATZHALTER anpassen
-              const px = states[strip].attributes.pixels || [];
+              const strip = states['input_select.ideal_led_strip'].state; // gewählte Kette
+              const st = states[strip];
+              const count = st ? (Number(st.attributes.pixel_count) || 102) : 102; // dynamisch
+              const px = st ? (st.attributes.pixels || []) : [];
               const col = states['input_select.ideal_led_one_color'].state.split(':')[1].split(',').map(Number);
               const mode = states['input_select.ideal_led_mode'].state;
               const speed = Number(states['input_number.ideal_led_speed'].state);
               const cards = [];
-              for (let i = 0; i < 102; i++) {
+              for (let i = 0; i < count; i++) {
                 cards.push({
                   type: 'custom:button-card',
                   show_icon: false,
@@ -61,7 +67,7 @@ views:
                     perform_action: 'ideal_led.set_pixels',
                     target: { entity_id: strip },
                     data: {
-                      pixel_count: 102,
+                      pixel_count: count,
                       rle: true,
                       pixels: [{ led: i, color: col, mode: mode, speed: speed }],
                     },

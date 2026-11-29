@@ -224,35 +224,28 @@ way as above (raw configuration editor, copy & paste — the UI has no file
 upload), and replace the `light.my_ideal_led` placeholder with your device's
 light entity.
 
-### Per-LED editor (every LED individually)
+### Dynamic per-LED pixel grid (custom cards, no YAML edit needed)
 
-`examples/dashboard_pixel_102_leds.yaml` + `examples/pixel_102_leds_helpers.yaml`
-(generated) give a per-LED editor for 102 LEDs: each LED gets its own colour
-dropdown (`input_select.led_0` … `led_101`, palette format `Name:R,G,B`), shown
-in 6 collapsible groups of 17. **„Alle 102 LEDs anwenden“** runs
-`script.ideal_led_apply_all_leds`, which sends one `ideal_led.set_pixels` call
-with a literal 102-entry `pixels` list (each colour rendered from its helper).
-**„Diese LED malen“** runs `script.ideal_led_paint_one_led` to paint a single LED
-(chosen via `input_number.ideal_led_led_index`) with its own colour, mode
-(`solid`/`fade`/`flash`) and speed. Copy the helpers file into
-`configuration.yaml`, import the dashboard via the raw configuration editor,
-replace `light.my_ideal_led`.
+`examples/dashboard_pixel_102_buttoncard.yaml` renders a per-LED grid with
+**HACS frontend cards `custom-cards/button-card` + `iantrich/config-template-card`**:
+one JS loop generates one button per LED; tapping a cell paints exactly that LED
+via `ideal_led.set_pixels` (`pixels: [{led: i, color, mode, speed}]`).
 
-Notes: standard cards have no per-row colour picker, so colours are chosen from
-a palette dropdown. A truly dynamic grid (one card looping over all LEDs) needs
-custom cards — see below. Blueprints cannot create dashboards or helper
-entities, only automations/scripts.
+- **Dynamic LED count:** the grid reads the selected strip's `pixel_count`
+  attribute (fallback 102) — a 60-LED strip renders 60 cells, `pixel_count` in
+  the service call adapts too. Cell colours show the strip's live `pixels`
+  attribute (rrggbb per LED).
+- **No YAML edit to pick the strip:** create a dropdown helper
+  `input_select.ideal_led_strip` via Settings → Helpers (options = your
+  `light.*` entity IDs); the card targets whichever entity is selected.
+  Colour/mode/speed come from `input_select.ideal_led_one_color` /
+  `ideal_led_mode` / `input_number.ideal_led_speed` (also UI-creatable helpers,
+  see `examples/pixel_102_inputs.yaml` for the palette format `Name:R,G,B`).
+- Requires the two HACS cards installed as Lovelace resources (see file header).
 
-### Dynamic pixel grid with custom cards (no 102 helpers)
-
-`examples/dashboard_pixel_102_buttoncard.yaml` renders a 102-LED grid
-dynamically with **HACS frontend cards `custom-cards/button-card` +
-`iantrich/config-template-card`**: one JS loop generates 102 button-cards; each
-tap paints exactly that LED (`ideal_led.set_pixels`, `pixels: [{led: i, color,
-mode, speed}]`) using a single colour/mode/speed input — so only ~3 helpers
-instead of 102. Button colours reflect the strip's current `pixels` attribute.
-Requires the two HACS cards installed as Lovelace resources (see the file
-header); `light.my_ideal_led` placeholder must be replaced.
+Notes: standard cards have no per-row colour picker, so the colour comes from a
+palette dropdown. Blueprints cannot create dashboards or helper entities, only
+automations/scripts.
 
 ## Other tools
 
