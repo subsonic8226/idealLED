@@ -1,0 +1,795 @@
+# Pro-LED-Helper + Skripte für das Dashboard examples/dashboard_pixel_102_leds.yaml
+# (hartkodiert auf 102 LEDs, 0-101). Datei von einem Skript generiert.
+#
+# Übernehmen: Inhalt in die configuration.yaml kopieren.
+# PLATZHALTER: light.my_ideal_led durch die Entity-ID deines Geräts ersetzen.
+#
+# Pro LED gibt es einen input_select led_<N> (Farbpalette "Name:R,G,B").
+# Die entity_id entsteht aus dem YAML-Key (input_select.led_0 ... led_101).
+input_number:
+  ideal_led_led_index:
+    name: LED-Nummer (einzeln)
+    min: 0
+    max: 101
+    initial: 0
+    mode: slider
+    icon: mdi:led-on
+  ideal_led_speed:
+    name: Speed (fade/flash)
+    min: 1
+    max: 100
+    initial: 50
+    mode: slider
+    icon: mdi:speedometer
+input_select:
+  ideal_led_mode:
+    name: Modus
+    options:
+    - solid
+    - fade
+    - flash
+    initial: solid
+    icon: mdi:play-circle
+  ideal_led_one_color:
+    name: Farbe (einzelne LED)
+    options: &id001
+    - Rot:255,0,0
+    - Orange:255,127,0
+    - Gelb:255,255,0
+    - Grün:0,255,0
+    - Türkis:0,255,255
+    - Blau:0,0,255
+    - Lila:127,0,255
+    - Pink:255,0,255
+    - Weiß:255,255,255
+    - Warmweiß:255,180,90
+    - Schwarz:0,0,0
+    initial: Rot:255,0,0
+    icon: mdi:palette
+  led_0:
+    name: LED 0
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_1:
+    name: LED 1
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_2:
+    name: LED 2
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_3:
+    name: LED 3
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_4:
+    name: LED 4
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_5:
+    name: LED 5
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_6:
+    name: LED 6
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_7:
+    name: LED 7
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_8:
+    name: LED 8
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_9:
+    name: LED 9
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_10:
+    name: LED 10
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_11:
+    name: LED 11
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_12:
+    name: LED 12
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_13:
+    name: LED 13
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_14:
+    name: LED 14
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_15:
+    name: LED 15
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_16:
+    name: LED 16
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_17:
+    name: LED 17
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_18:
+    name: LED 18
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_19:
+    name: LED 19
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_20:
+    name: LED 20
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_21:
+    name: LED 21
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_22:
+    name: LED 22
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_23:
+    name: LED 23
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_24:
+    name: LED 24
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_25:
+    name: LED 25
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_26:
+    name: LED 26
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_27:
+    name: LED 27
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_28:
+    name: LED 28
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_29:
+    name: LED 29
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_30:
+    name: LED 30
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_31:
+    name: LED 31
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_32:
+    name: LED 32
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_33:
+    name: LED 33
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_34:
+    name: LED 34
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_35:
+    name: LED 35
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_36:
+    name: LED 36
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_37:
+    name: LED 37
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_38:
+    name: LED 38
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_39:
+    name: LED 39
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_40:
+    name: LED 40
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_41:
+    name: LED 41
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_42:
+    name: LED 42
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_43:
+    name: LED 43
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_44:
+    name: LED 44
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_45:
+    name: LED 45
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_46:
+    name: LED 46
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_47:
+    name: LED 47
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_48:
+    name: LED 48
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_49:
+    name: LED 49
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_50:
+    name: LED 50
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_51:
+    name: LED 51
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_52:
+    name: LED 52
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_53:
+    name: LED 53
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_54:
+    name: LED 54
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_55:
+    name: LED 55
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_56:
+    name: LED 56
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_57:
+    name: LED 57
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_58:
+    name: LED 58
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_59:
+    name: LED 59
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_60:
+    name: LED 60
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_61:
+    name: LED 61
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_62:
+    name: LED 62
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_63:
+    name: LED 63
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_64:
+    name: LED 64
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_65:
+    name: LED 65
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_66:
+    name: LED 66
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_67:
+    name: LED 67
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_68:
+    name: LED 68
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_69:
+    name: LED 69
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_70:
+    name: LED 70
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_71:
+    name: LED 71
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_72:
+    name: LED 72
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_73:
+    name: LED 73
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_74:
+    name: LED 74
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_75:
+    name: LED 75
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_76:
+    name: LED 76
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_77:
+    name: LED 77
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_78:
+    name: LED 78
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_79:
+    name: LED 79
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_80:
+    name: LED 80
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_81:
+    name: LED 81
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_82:
+    name: LED 82
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_83:
+    name: LED 83
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_84:
+    name: LED 84
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_85:
+    name: LED 85
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_86:
+    name: LED 86
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_87:
+    name: LED 87
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_88:
+    name: LED 88
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_89:
+    name: LED 89
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_90:
+    name: LED 90
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_91:
+    name: LED 91
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_92:
+    name: LED 92
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_93:
+    name: LED 93
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_94:
+    name: LED 94
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_95:
+    name: LED 95
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_96:
+    name: LED 96
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_97:
+    name: LED 97
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_98:
+    name: LED 98
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_99:
+    name: LED 99
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_100:
+    name: LED 100
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+  led_101:
+    name: LED 101
+    options: *id001
+    initial: Schwarz:0,0,0
+    icon: mdi:led-strip-variant
+script:
+  ideal_led_paint_one_led:
+    alias: 'iDeal LED: eine LED malen (aus Dashboard-Eingaben)'
+    description: Malt die LED input_number.ideal_led_led_index mit Farbe/Modus/Speed.
+    icon: mdi:led-on
+    sequence:
+    - alias: LED malen
+      service: ideal_led.set_pixels
+      target:
+        entity_id: light.my_ideal_led
+      data:
+        pixel_count: 102
+        rle: true
+        pixels:
+        - led: '{{ states(''input_number.ideal_led_led_index'') | int }}'
+          color: '{{ states(''input_select.ideal_led_one_color'').split('':'')[1].split('','') | map(''int'') | list }}'
+          mode: '{{ states(''input_select.ideal_led_mode'') }}'
+          speed: '{{ states(''input_number.ideal_led_speed'') | int }}'
+  ideal_led_apply_all_leds:
+    alias: 'iDeal LED: alle 102 LEDs aus den Dropdowns malen'
+    description: Malt die ganze Kette aus input_select.led_0 .. led_101; Modus/Speed gelten global (Call-Level).
+    icon: mdi:format-color-fill
+    sequence:
+    - alias: Kette malen
+      service: ideal_led.set_pixels
+      target:
+        entity_id: light.my_ideal_led
+      data:
+        pixel_count: 102
+        rle: true
+        pixels:
+        - led: 0
+          color: '{{ states(''input_select.led_0'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 1
+          color: '{{ states(''input_select.led_1'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 2
+          color: '{{ states(''input_select.led_2'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 3
+          color: '{{ states(''input_select.led_3'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 4
+          color: '{{ states(''input_select.led_4'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 5
+          color: '{{ states(''input_select.led_5'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 6
+          color: '{{ states(''input_select.led_6'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 7
+          color: '{{ states(''input_select.led_7'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 8
+          color: '{{ states(''input_select.led_8'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 9
+          color: '{{ states(''input_select.led_9'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 10
+          color: '{{ states(''input_select.led_10'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 11
+          color: '{{ states(''input_select.led_11'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 12
+          color: '{{ states(''input_select.led_12'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 13
+          color: '{{ states(''input_select.led_13'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 14
+          color: '{{ states(''input_select.led_14'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 15
+          color: '{{ states(''input_select.led_15'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 16
+          color: '{{ states(''input_select.led_16'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 17
+          color: '{{ states(''input_select.led_17'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 18
+          color: '{{ states(''input_select.led_18'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 19
+          color: '{{ states(''input_select.led_19'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 20
+          color: '{{ states(''input_select.led_20'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 21
+          color: '{{ states(''input_select.led_21'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 22
+          color: '{{ states(''input_select.led_22'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 23
+          color: '{{ states(''input_select.led_23'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 24
+          color: '{{ states(''input_select.led_24'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 25
+          color: '{{ states(''input_select.led_25'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 26
+          color: '{{ states(''input_select.led_26'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 27
+          color: '{{ states(''input_select.led_27'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 28
+          color: '{{ states(''input_select.led_28'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 29
+          color: '{{ states(''input_select.led_29'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 30
+          color: '{{ states(''input_select.led_30'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 31
+          color: '{{ states(''input_select.led_31'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 32
+          color: '{{ states(''input_select.led_32'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 33
+          color: '{{ states(''input_select.led_33'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 34
+          color: '{{ states(''input_select.led_34'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 35
+          color: '{{ states(''input_select.led_35'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 36
+          color: '{{ states(''input_select.led_36'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 37
+          color: '{{ states(''input_select.led_37'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 38
+          color: '{{ states(''input_select.led_38'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 39
+          color: '{{ states(''input_select.led_39'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 40
+          color: '{{ states(''input_select.led_40'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 41
+          color: '{{ states(''input_select.led_41'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 42
+          color: '{{ states(''input_select.led_42'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 43
+          color: '{{ states(''input_select.led_43'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 44
+          color: '{{ states(''input_select.led_44'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 45
+          color: '{{ states(''input_select.led_45'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 46
+          color: '{{ states(''input_select.led_46'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 47
+          color: '{{ states(''input_select.led_47'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 48
+          color: '{{ states(''input_select.led_48'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 49
+          color: '{{ states(''input_select.led_49'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 50
+          color: '{{ states(''input_select.led_50'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 51
+          color: '{{ states(''input_select.led_51'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 52
+          color: '{{ states(''input_select.led_52'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 53
+          color: '{{ states(''input_select.led_53'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 54
+          color: '{{ states(''input_select.led_54'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 55
+          color: '{{ states(''input_select.led_55'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 56
+          color: '{{ states(''input_select.led_56'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 57
+          color: '{{ states(''input_select.led_57'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 58
+          color: '{{ states(''input_select.led_58'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 59
+          color: '{{ states(''input_select.led_59'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 60
+          color: '{{ states(''input_select.led_60'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 61
+          color: '{{ states(''input_select.led_61'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 62
+          color: '{{ states(''input_select.led_62'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 63
+          color: '{{ states(''input_select.led_63'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 64
+          color: '{{ states(''input_select.led_64'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 65
+          color: '{{ states(''input_select.led_65'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 66
+          color: '{{ states(''input_select.led_66'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 67
+          color: '{{ states(''input_select.led_67'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 68
+          color: '{{ states(''input_select.led_68'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 69
+          color: '{{ states(''input_select.led_69'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 70
+          color: '{{ states(''input_select.led_70'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 71
+          color: '{{ states(''input_select.led_71'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 72
+          color: '{{ states(''input_select.led_72'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 73
+          color: '{{ states(''input_select.led_73'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 74
+          color: '{{ states(''input_select.led_74'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 75
+          color: '{{ states(''input_select.led_75'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 76
+          color: '{{ states(''input_select.led_76'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 77
+          color: '{{ states(''input_select.led_77'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 78
+          color: '{{ states(''input_select.led_78'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 79
+          color: '{{ states(''input_select.led_79'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 80
+          color: '{{ states(''input_select.led_80'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 81
+          color: '{{ states(''input_select.led_81'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 82
+          color: '{{ states(''input_select.led_82'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 83
+          color: '{{ states(''input_select.led_83'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 84
+          color: '{{ states(''input_select.led_84'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 85
+          color: '{{ states(''input_select.led_85'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 86
+          color: '{{ states(''input_select.led_86'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 87
+          color: '{{ states(''input_select.led_87'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 88
+          color: '{{ states(''input_select.led_88'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 89
+          color: '{{ states(''input_select.led_89'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 90
+          color: '{{ states(''input_select.led_90'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 91
+          color: '{{ states(''input_select.led_91'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 92
+          color: '{{ states(''input_select.led_92'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 93
+          color: '{{ states(''input_select.led_93'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 94
+          color: '{{ states(''input_select.led_94'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 95
+          color: '{{ states(''input_select.led_95'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 96
+          color: '{{ states(''input_select.led_96'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 97
+          color: '{{ states(''input_select.led_97'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 98
+          color: '{{ states(''input_select.led_98'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 99
+          color: '{{ states(''input_select.led_99'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 100
+          color: '{{ states(''input_select.led_100'').split('':'')[1].split('','') | map(''int'') | list }}'
+        - led: 101
+          color: '{{ states(''input_select.led_101'').split('':'')[1].split('','') | map(''int'') | list }}'
+        mode: '{{ states(''input_select.ideal_led_mode'') }}'
+        speed: '{{ states(''input_number.ideal_led_speed'') | int }}'

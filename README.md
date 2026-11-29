@@ -224,6 +224,25 @@ way as above (raw configuration editor, copy & paste — the UI has no file
 upload), and replace the `light.my_ideal_led` placeholder with your device's
 light entity.
 
+### Per-LED editor (every LED individually)
+
+`examples/dashboard_pixel_102_leds.yaml` + `examples/pixel_102_leds_helpers.yaml`
+(generated) give a per-LED editor for 102 LEDs: each LED gets its own colour
+dropdown (`input_select.led_0` … `led_101`, palette format `Name:R,G,B`), shown
+in 6 collapsible groups of 17. **„Alle 102 LEDs anwenden“** runs
+`script.ideal_led_apply_all_leds`, which sends one `ideal_led.set_pixels` call
+with a literal 102-entry `pixels` list (each colour rendered from its helper).
+**„Diese LED malen“** runs `script.ideal_led_paint_one_led` to paint a single LED
+(chosen via `input_number.ideal_led_led_index`) with its own colour, mode
+(`solid`/`fade`/`flash`) and speed. Copy the helpers file into
+`configuration.yaml`, import the dashboard via the raw configuration editor,
+replace `light.my_ideal_led`.
+
+Notes: standard cards have no per-row colour picker, so colours are chosen from
+a palette dropdown. A truly dynamic grid (one card looping over all LEDs) would
+need a custom card (e.g. `custom:button-card` from HACS) — blueprints cannot
+create dashboards or helper entities, only automations/scripts.
+
 ## Other tools
 
 There are a few other tools in this repo that might help you improve support or test your own lights.
