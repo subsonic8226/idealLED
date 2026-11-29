@@ -27,6 +27,14 @@ views:
       - type: light
         entity: light.my_ideal_led # EINMALIG ANPASSEN: deine Kette
         name: Kette (An/Aus, Helligkeit, Farbe wählen)
+      - type: markdown
+        content: >-
+          **So geht's:** 1) Oben im Farbrad der Kette die Farbe wählen (die Kette
+          leuchtet kurz in der Farbe). 2) Unten die Kachel antippen, die **diese**
+          Farbe bekommen soll – jede Kachel malt genau ihre LED (Nummer auf der
+          Kachel). 3) Für eine andere LED andere Farbe im Farbrad wählen und
+          weitere Kacheln antippen. 4) Kachel **lange drücken** = LED ausschalten
+          (schwarz). Die Kachelfarben zeigen den aktuellen Stand der Kette.
       - type: custom:config-template-card
         entities:
           - light.my_ideal_led # EINMALIG ANPASSEN: gleiche Kette wie oben
@@ -54,27 +62,33 @@ views:
                 return [f(5), f(3), f(1)];
               };
               const col = hsToRgb(hs[0], hs[1]);
+              // Fallback für die Anzeige: solange kein Pixel-Frame aktiv ist
+              // (pixels-Attribut null), zeigen die Kacheln die aktuelle Farbrad-Farbe.
+              const curHex = '#' + col.map((x) => x.toString(16).padStart(2, '0')).join('');
+              const paint = (i, color) => ({
+                action: 'perform-action',
+                perform_action: 'ideal_led.set_pixels',
+                target: { entity_id: strip },
+                data: {
+                  pixel_count: count,
+                  rle: true,
+                  pixels: [{ led: i, color: color, mode: mode, speed: speed }],
+                },
+              });
               // einzelner Ausdruck (IIFE) - kein `return` auf Top-Level, das
               // wirft je nach config-template-card-Version SyntaxError.
               return Array.from({ length: count }, (_, i) => ({
                 type: 'custom:button-card',
+                entity: strip,
                 show_icon: false,
                 show_name: true,
                 name: String(i),
                 aspect_ratio: '1/1',
-                tap_action: {
-                  action: 'perform-action',
-                  perform_action: 'ideal_led.set_pixels',
-                  target: { entity_id: strip },
-                  data: {
-                    pixel_count: count,
-                    rle: true,
-                    pixels: [{ led: i, color: col, mode: mode, speed: speed }],
-                  },
-                },
+                tap_action: paint(i, col),        // antippen = aktuelle Farbe
+                hold_action: paint(i, [0, 0, 0]), // halten = LED aus (schwarz)
                 styles: {
                   card: [
-                    'background-color: #' + (px[i] || '000000') + ';',
+                    'background-color: #' + (px[i] || curHex.slice(1)) + ';',
                     'color: #ffffff;',
                     'border-radius: 6px;',
                     'padding: 0;',
