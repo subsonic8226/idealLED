@@ -5,27 +5,25 @@
 #   - custom-cards/button-card        -> /hacsfiles/button-card/button-card.js
 #   - iantrich/config-template-card   -> /hacsfiles/config-template-card/config-template-card.js
 #
-# EIN Helper (per UI anlegbar, Einstellungen -> Helper -> Dropdown):
-#   input_select.ideal_led_color  Optionen im Format "Name:R,G,B", z. B.:
-#     - "Rot:255,0,0"  - "Grün:0,255,0"  - "Blau:0,0,255"  - "Weiß:255,255,255" ...
-#   WARUM kein Farbrad der light-Card als Farbquelle: das würde die GANZE Kette
-#   solid malen und ein laufendes Muster/Effekt überschreiben.
+# Helper (per UI anlegbar bzw. aus examples/pixel_102_inputs.yaml):
+#   input_text.ideal_led_color (Hex "#rrggbb"), input_select.ideal_led_mode,
+#   input_number.ideal_led_speed  + Skript ideal_led_store_selection.
 #
 # Bedienung pro LED-Kachel (Nummer = LED-Index):
-#   - antippen        = LED auf die gewählte Palettenfarbe setzen
-#   - doppelt tippen  = LED fein justieren: aktuelle Farbe der LED +20 % heller
-#   - lange drücken   = LED ausschalten (schwarz)
-# Kachelfarben = aktueller Stand der Kette (Attribut pixels, rrggbb pro LED).
+#   - TIPpen         = Farbe/Mode/Speed der Auswahl auf diese LED ÜBERNEHMEN
+#   - LANGE drücken  = Farbe/Mode/Speed VON dieser LED in die Auswahl LADEN
+#   - LED aus        = keine Extra-Aktion: Farbe "#000000" (schwarzer Swatch) wählen
+# Kachelfarben = aktueller Stand der Kette (Attribut pixels, rrggbb pro LED;
+# Mode/Speed pro LED aus pixel_params, mmss-Hex).
 #
-# Hinweis zum Modus: Pro-LED-Bearbeitung bleibt im Pixelmodus; unbenannte LEDs
-# behalten ihre gemalte Farbe. Kommt man aus einem Effekt, schaltet der erste
-# Klick auf Pixelmodus (Rest schwarz) - der Controller meldet Effekte nicht
-# pro LED zurück. LED-Anzahl kommt dynamisch aus dem Attribut pixel_count
-# (Fallback 102). Tempo aus Attribut effect_speed, Modus fest 'solid'.
+# Hinweis: Pro-LED-Bearbeitung bleibt im Pixelmodus; unbenannte LEDs behalten
+# ihre Farbe. Aus einem Effekt heraus schaltet der erste Klick auf Pixelmodus
+# (Rest schwarz), weil der Controller Effekte nicht pro LED meldet. LED-Anzahl
+# dynamisch aus Attribut pixel_count (Fallback 102).
 #
-# Eine einzige YAML-Stelle beim Import: entities der Grid-Card + light-Card auf
-# deine Kette setzen (z. B. light.my_led). Import: Dashboard erstellen ->
-# bearbeiten -> "..." -> Roh-Konfigurationseditor -> einfügen -> Speichern.
+# Eine YAML-Stelle beim Import: entities der Grid-Card + light-Card auf deine
+# Kette setzen (z. B. light.my_led). Import: Dashboard erstellen -> bearbeiten ->
+# "..." -> Roh-Konfigurationseditor -> einfügen -> Speichern.
 # perform-action braucht neuere button-card-Versionen; ältere: call-service/service.
 
 title: iDeal LED – Pixel-Grid
@@ -33,30 +31,77 @@ views:
   - title: LEDs
     cards:
       - type: light
-        entity: light.my_ideal_led # EINMALIG ANPASSEN: deine Kette (nur An/Aus/Helligkeit - NICHT das Farbrad zur Farbwahl benutzen!)
+        entity: light.my_ideal_led # EINMALIG ANPASSEN: deine Kette (nur An/Aus/Helligkeit)
         name: Kette
       - type: entities
-        title: Farbe wählen (Palette - malt NICHT die Kette)
+        title: Auswahl (Farbe/Mode/Speed)
         entities:
-          - input_select.ideal_led_color
+          - input_text.ideal_led_color
+          - input_select.ideal_led_mode
+          - input_number.ideal_led_speed
+      - type: horizontal-stack
+        cards:
+          - type: custom:button-card
+            icon: mdi:circle
+            show_name: false
+            aspect_ratio: "1/1"
+            tap_action: {action: perform-action, perform_action: input_text.set_value, target: {entity_id: input_text.ideal_led_color}, data: {value: "#ff0000"}}
+            styles: {card: ["background-color: #ff0000;", "border-radius: 50%;"]}
+          - type: custom:button-card
+            icon: mdi:circle
+            show_name: false
+            aspect_ratio: "1/1"
+            tap_action: {action: perform-action, perform_action: input_text.set_value, target: {entity_id: input_text.ideal_led_color}, data: {value: "#ff7f00"}}
+            styles: {card: ["background-color: #ff7f00;", "border-radius: 50%;"]}
+          - type: custom:button-card
+            icon: mdi:circle
+            show_name: false
+            aspect_ratio: "1/1"
+            tap_action: {action: perform-action, perform_action: input_text.set_value, target: {entity_id: input_text.ideal_led_color}, data: {value: "#ffff00"}}
+            styles: {card: ["background-color: #ffff00;", "border-radius: 50%;"]}
+          - type: custom:button-card
+            icon: mdi:circle
+            show_name: false
+            aspect_ratio: "1/1"
+            tap_action: {action: perform-action, perform_action: input_text.set_value, target: {entity_id: input_text.ideal_led_color}, data: {value: "#00ff00"}}
+            styles: {card: ["background-color: #00ff00;", "border-radius: 50%;"]}
+          - type: custom:button-card
+            icon: mdi:circle
+            show_name: false
+            aspect_ratio: "1/1"
+            tap_action: {action: perform-action, perform_action: input_text.set_value, target: {entity_id: input_text.ideal_led_color}, data: {value: "#0000ff"}}
+            styles: {card: ["background-color: #0000ff;", "border-radius: 50%;"]}
+          - type: custom:button-card
+            icon: mdi:circle
+            show_name: false
+            aspect_ratio: "1/1"
+            tap_action: {action: perform-action, perform_action: input_text.set_value, target: {entity_id: input_text.ideal_led_color}, data: {value: "#ffffff"}}
+            styles: {card: ["background-color: #ffffff;", "border-radius: 50%;"]}
+          - type: custom:button-card
+            icon: mdi:circle
+            show_name: false
+            aspect_ratio: "1/1"
+            tap_action: {action: perform-action, perform_action: input_text.set_value, target: {entity_id: input_text.ideal_led_color}, data: {value: "#000000"}}
+            styles: {card: ["background-color: #000000;", "border-radius: 50%;", "border: 1px solid #666;"]}
       - type: markdown
         content: >-
-          **So geht's:** 1) Farbe in der Palette oben wählen. 2) Kachel antippen =
-          diese LED bekommt die Farbe. 3) **Doppelt tippen** = LED 20 % heller
-          (fein justieren). 4) **Lange drücken** = LED aus. Kachelfarben zeigen den
-          Stand der Kette. Achtung: Aus einem Effekt heraus schaltet der erste
-          Klick auf Pixelmodus (Rest wird schwarz) - dafür zuerst ganze Kette
-          malen (z. B. „Alle auf Palettenfarbe“ unten).
+          **So geht's:** 1) Farbe (Swatch oder Hex-Feld), Modus und Speed oben
+          wählen. 2) Kachel **antippen** = Auswahl auf diese LED übernehmen.
+          3) Kachel **lange drücken** = Farbe/Mode/Speed dieser LED in die
+          Auswahl laden (z. B. zum Feinjustieren an anderer Stelle). 4) LED aus
+          = Schwarz-Swatch (#000000). Kachelfarben zeigen den Stand der Kette.
       - type: button
-        name: Alle LEDs auf Palettenfarbe
+        name: Alle LEDs auf Auswahl-Farbe
         icon: mdi:format-color-fill
         tap_action:
           action: perform-action
-          perform_action: script.ideal_led_paint_all_palette
+          perform_action: script.ideal_led_paint_all_color
       - type: custom:config-template-card
         entities:
           - light.my_ideal_led # EINMALIG ANPASSEN: gleiche Kette wie oben
-          - input_select.ideal_led_color
+          - input_text.ideal_led_color
+          - input_select.ideal_led_mode
+          - input_number.ideal_led_speed
         card:
           type: grid
           columns: 10 # bei 102 LEDs ~10 Spalten -> gut tappbare Zellen (anpassbar)
@@ -69,10 +114,17 @@ views:
               const st = states[strip];
               const count = st ? (Number(st.attributes.pixel_count) || 102) : 102;
               const px = st && st.attributes.pixels ? st.attributes.pixels.split(',') : [];
-              const speed = (st && Number(st.attributes.effect_speed)) || 50;
-              const mode = 'solid'; // Modus fest vorgegeben (solid/fade/flash)
-              const col = states['input_select.ideal_led_color'].state.split(':')[1].split(',').map(Number);
-              const paint = (i, color) => ({
+              const pp = st && st.attributes.pixel_params ? st.attributes.pixel_params.split(',') : [];
+              const MODE_NAMES = {0: 'flash', 1: 'fade', 2: 'solid'}; // PIXEL_MODES der Integration
+              const hexToRgb = (h) => [
+                parseInt((h || '#000000').slice(1, 3), 16) || 0,
+                parseInt((h || '#000000').slice(3, 5), 16) || 0,
+                parseInt((h || '#000000').slice(5, 7), 16) || 0
+              ];
+              const sel = hexToRgb(states['input_text.ideal_led_color'].state);
+              const selMode = states['input_select.ideal_led_mode'].state;
+              const selSpeed = Number(states['input_number.ideal_led_speed'].state) || 50;
+              const paint = (i, color, mode, speed) => ({
                 action: 'perform-action',
                 perform_action: 'ideal_led.set_pixels',
                 target: { entity_id: strip },
@@ -82,9 +134,17 @@ views:
                   pixels: [{ led: i, color: color, mode: mode, speed: speed }],
                 },
               });
-              const brighten = (hex) => {
-                const v = [0, 2, 4].map((o) => parseInt((hex || '000000').slice(o, o + 2), 16));
-                return v.map((x) => Math.min(255, Math.round(x * 1.2)));
+              const loadFromLed = (i) => {
+                const p = pp[i] || '0232'; // mmss-Hex, Default solid(02)/50(32)
+                return {
+                  action: 'perform-action',
+                  perform_action: 'script.ideal_led_store_selection',
+                  data: {
+                    color: '#' + (px[i] || '000000'),
+                    mode: MODE_NAMES[parseInt(p.slice(0, 2), 16)] || 'solid',
+                    speed: parseInt(p.slice(2, 4), 16) || selSpeed,
+                  },
+                };
               };
               // einzelner Ausdruck (IIFE) - kein `return` auf Top-Level.
               return Array.from({ length: count }, (_, i) => ({
@@ -94,9 +154,8 @@ views:
                 show_name: true,
                 name: String(i),
                 aspect_ratio: '1/1',
-                tap_action: paint(i, col),            // antippen = Palettenfarbe
-                double_tap_action: paint(i, brighten(px[i])), // doppelt = +20 % heller
-                hold_action: paint(i, [0, 0, 0]),    // halten = aus (schwarz)
+                tap_action: paint(i, sel, selMode, selSpeed), // Tippen = Auswahl auf LED übernehmen
+                hold_action: loadFromLed(i),                 // Halten = von LED laden
                 styles: {
                   card: [
                     'background-color: #' + (px[i] || '3a3a3a') + ';',

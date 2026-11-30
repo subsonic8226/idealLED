@@ -38,7 +38,7 @@ views:
           - input_number.ideal_led_to
           - input_select.ideal_led_mode
           - input_number.ideal_led_speed
-          - input_select.ideal_led_color
+          - input_text.ideal_led_color
       - type: button
         name: Bereich malen
         icon: mdi:paint

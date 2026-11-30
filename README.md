@@ -230,18 +230,20 @@ light entity.
 cards `custom-cards/button-card` + `iantrich/config-template-card`** — completely
 without helper entities:
 
-- One JS loop generates one button per LED with three actions:
-  **tap** = paint that LED with the selected palette colour, **double-tap** =
-  fine-tune that LED (its current colour +20 % brighter), **hold** = LED off
-  (black). All via `ideal_led.set_pixels` (`pixels: [{led: i, color, mode, speed}]`).
+- One JS loop generates one button per LED with two actions:
+  **tap** = apply the current selection (colour/mode/speed) to that LED,
+  **hold** = load that LED's colour/mode/speed back into the selection
+  (via `script.ideal_led_store_selection`, reading `pixels`/`pixel_params`).
+  Turning a LED off needs no extra action — just select black (`#000000`).
+  Painting goes through `ideal_led.set_pixels` (`pixels: [{led: i, color, mode, speed}]`).
 - **LED count is dynamic**: read from the strip's `pixel_count` attribute
   (fallback 102). Cell colours show the strip's live `pixels` attribute.
-- **Colour source is a palette dropdown** (`input_select.ideal_led_color`,
-  format `Name:R,G,B`, creatable via Settings → Helpers) — deliberately *not*
-  the light card's colour wheel, which would repaint the whole strip solid and
-  overwrite a running pattern. Speed comes from the strip's `effect_speed`
-  attribute; mode is set once in the card config (`solid`). A "paint all" button
-  uses `script.ideal_led_paint_all_palette` from `examples/pixel_102_inputs.yaml`.
+- **Selection inputs** (UI-creatable helpers from `examples/pixel_102_inputs.yaml`):
+  `input_text.ideal_led_color` (hex `#rrggbb`, plus coloured swatch buttons in the
+  dashboard), `input_select.ideal_led_mode`, `input_number.ideal_led_speed`.
+  Deliberately *not* the light card's colour wheel — that would repaint the whole
+  strip solid and overwrite a running pattern. A "paint all" button uses
+  `script.ideal_led_paint_all_color` (dynamic `pixel_count`).
 - Per-LED editing stays in pixel mode and unnamed LEDs keep their painted
   colour; coming from a hardware effect, the first click switches to pixel mode
   (rest black) because the controller does not report effect colours per LED.

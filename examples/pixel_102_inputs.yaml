@@ -1,8 +1,8 @@
-# Helper + Skript für das Pixel-Dashboard (examples/dashboard_pixel_102.yaml),
-# hartkodiert auf 102 LEDs (0-101).
+# Helper + Skripte für die Pixel-Dashboards
+# (examples/dashboard_pixel_102.yaml und examples/dashboard_pixel_grid.yaml).
 #
 # Übernehmen: Inhalt in die configuration.yaml kopieren (Top-Level-Keys
-# `input_number:`, `input_select:` und `script:` sind direkt dort gültig).
+# `input_number:`, `input_select:`, `input_text:` und `script:` sind direkt dort gültig).
 #
 # PLATZHALTER: `light.my_ideal_led` durch die Entity-ID deines Geräts ersetzen
 # (Einstellungen -> Geräte & Dienste -> iDeal LED). Gerät "My LED" -> light.my_led.
@@ -36,32 +36,27 @@ input_select:
     options: [solid, fade, flash]
     initial: solid
     icon: mdi:play-circle
-  # Format "Name:R,G,B" - das Skript parsed die RGB-Werte heraus.
+
+input_text:
+  # Hex-Farbe "#rrggbb" - so kann auch die exakte Farbe einer LED geladen werden
+  # (beim Halten auf eine Kachel im Pixel-Grid). Quick-Pick über die farbigen
+  # Swatch-Buttons im Dashboard. "#000000" = LED aus.
   ideal_led_color:
-    name: Farbe
-    initial: "Rot:255,0,0"
+    name: Farbe (Hex)
+    initial: "#ff0000"
     icon: mdi:palette
-    options:
-      - "Rot:255,0,0"
-      - "Orange:255,127,0"
-      - "Gelb:255,255,0"
-      - "Grün:0,255,0"
-      - "Türkis:0,255,255"
-      - "Blau:0,0,255"
-      - "Lila:127,0,255"
-      - "Pink:255,0,255"
-      - "Weiß:255,255,255"
-      - "Warmweiß:255,180,90"
-      - "Schwarz:0,0,0"
 
 script:
-  ideal_led_paint_all_palette:
-    alias: "iDeal LED: ganze Kette auf Palettenfarbe"
+  ideal_led_paint_all_color:
+    alias: "iDeal LED: ganze Kette auf gewählte Farbe"
     description: >-
       Malt die ganze Kette (LED-Anzahl dynamisch aus dem Attribut pixel_count,
-      Fallback 102) auf die Farbe aus input_select.ideal_led_color.
+      Fallback 102) auf die Hex-Farbe aus input_text.ideal_led_color.
     icon: mdi:format-color-fill
     sequence:
+      - alias: Farbe parsen
+        variables:
+          c: "{{ states('input_text.ideal_led_color') }}"
       - alias: Kette malen
         service: ideal_led.set_pixels
         target:
@@ -74,15 +69,18 @@ script:
           pixels:
             - from: 0
               to: "{{ ((state_attr('light.my_ideal_led', 'pixel_count') | int) or 102) - 1 }}"
-              color: "{{ states('input_select.ideal_led_color').split(':')[1].split(',') | map('int') | list }}"
+              color: "{{ [c[1:3], c[3:5], c[5:7]] | map('int', 0, 16) | list }}"
 
   ideal_led_paint_from_inputs:
     alias: "iDeal LED: Bereich aus Dashboard-Eingaben malen"
     description: >-
       Malt den LED-Bereich input_number.ideal_led_from bis .ideal_led_to mit der
-      Farbe aus input_select.ideal_led_color (102 LEDs, 0-basiert).
+      Hex-Farbe aus input_text.ideal_led_color (102 LEDs, 0-basiert).
     icon: mdi:paint
     sequence:
+      - alias: Farbe parsen
+        variables:
+          c: "{{ states('input_text.ideal_led_color') }}"
       - alias: Bereich malen
         service: ideal_led.set_pixel_range
         target:
@@ -90,8 +88,50 @@ script:
         data:
           from: "{{ states('input_number.ideal_led_from') | int }}"
           to: "{{ states('input_number.ideal_led_to') | int }}"
-          color: "{{ states('input_select.ideal_led_color').split(':')[1].split(',') | map('int') | list }}"
+          color: "{{ [c[1:3], c[3:5], c[5:7]] | map('int', 0, 16) | list }}"
           mode: "{{ states('input_select.ideal_led_mode') }}"
           speed: "{{ states('input_number.ideal_led_speed') | int }}"
           pixel_count: 102
           rle: true
+
+  ideal_led_store_selection:
+    alias: "iDeal LED: Auswahl setzen (z. B. von LED geladen)"
+    description: >-
+      Setzt Farbe (Hex), Modus und Speed der Auswahl-Helper. Wird vom Pixel-Grid
+      beim Halten auf eine LED-Kachel aufgerufen, um deren Zustand zu laden.
+    icon: mdi:eyedropper
+    fields:
+      color:
+        name: Farbe (Hex)
+        required: true
+        selector:
+          text:
+      mode:
+        name: Modus
+        required: true
+        selector:
+          select:
+            options: [solid, fade, flash]
+      speed:
+        name: Speed
+        required: true
+        selector:
+          number:
+            min: 1
+            max: 100
+    sequence:
+      - service: input_text.set_value
+        target:
+          entity_id: input_text.ideal_led_color
+        data:
+          value: "{{ color }}"
+      - service: input_select.select_option
+        target:
+          entity_id: input_select.ideal_led_mode
+        data:
+          option: "{{ mode }}"
+      - service: input_number.set_value
+        target:
+          entity_id: input_number.ideal_led_speed
+        data:
+          value: "{{ speed | int }}"
