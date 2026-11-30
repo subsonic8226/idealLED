@@ -230,19 +230,23 @@ light entity.
 cards `custom-cards/button-card` + `iantrich/config-template-card`** — completely
 without helper entities:
 
-- One JS loop generates one button per LED; tapping a cell paints exactly that
-  LED via `ideal_led.set_pixels` (`pixels: [{led: i, color, mode, speed}]`).
+- One JS loop generates one button per LED with three actions:
+  **tap** = paint that LED with the selected palette colour, **double-tap** =
+  fine-tune that LED (its current colour +20 % brighter), **hold** = LED off
+  (black). All via `ideal_led.set_pixels` (`pixels: [{led: i, color, mode, speed}]`).
 - **LED count is dynamic**: read from the strip's `pixel_count` attribute
   (fallback 102). Cell colours show the strip's live `pixels` attribute.
-- **Colour without helper**: use the colour wheel of the `light` card on the
-  same view — it sets the strip's `hs_color` attribute, which the grid converts
-  HS → RGB in JS. **Speed** comes from the strip's `effect_speed` attribute
-  (the integration's speed slider). **Mode** is set once in the card config
-  (e.g. `solid`).
-- The only YAML edit is at import: set `entities:` of the grid card to your
-  strip (e.g. `light.my_led`). For several strips, add one grid per strip (or a
-  dropdown helper `input_select.ideal_led_strip` as the entity source to switch
-  without editing YAML).
+- **Colour source is a palette dropdown** (`input_select.ideal_led_color`,
+  format `Name:R,G,B`, creatable via Settings → Helpers) — deliberately *not*
+  the light card's colour wheel, which would repaint the whole strip solid and
+  overwrite a running pattern. Speed comes from the strip's `effect_speed`
+  attribute; mode is set once in the card config (`solid`). A "paint all" button
+  uses `script.ideal_led_paint_all_palette` from `examples/pixel_102_inputs.yaml`.
+- Per-LED editing stays in pixel mode and unnamed LEDs keep their painted
+  colour; coming from a hardware effect, the first click switches to pixel mode
+  (rest black) because the controller does not report effect colours per LED.
+- The only YAML edits at import: `entities:` of the grid card / light card to
+  your strip (e.g. `light.my_led`). For several strips, add one grid per strip.
 - Requires the two HACS cards installed as Lovelace resources (see file header).
 
 Notes: standard cards have no per-row colour picker; the light card's wheel is

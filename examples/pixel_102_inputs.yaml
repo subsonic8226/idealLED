@@ -55,6 +55,27 @@ input_select:
       - "Schwarz:0,0,0"
 
 script:
+  ideal_led_paint_all_palette:
+    alias: "iDeal LED: ganze Kette auf Palettenfarbe"
+    description: >-
+      Malt die ganze Kette (LED-Anzahl dynamisch aus dem Attribut pixel_count,
+      Fallback 102) auf die Farbe aus input_select.ideal_led_color.
+    icon: mdi:format-color-fill
+    sequence:
+      - alias: Kette malen
+        service: ideal_led.set_pixels
+        target:
+          entity_id: light.my_ideal_led # PLATZHALTER anpassen
+        data:
+          pixel_count: "{{ (state_attr('light.my_ideal_led', 'pixel_count') | int) or 102 }}"
+          rle: true
+          mode: "{{ states('input_select.ideal_led_mode') }}"
+          speed: "{{ states('input_number.ideal_led_speed') | int }}"
+          pixels:
+            - from: 0
+              to: "{{ ((state_attr('light.my_ideal_led', 'pixel_count') | int) or 102) - 1 }}"
+              color: "{{ states('input_select.ideal_led_color').split(':')[1].split(',') | map('int') | list }}"
+
   ideal_led_paint_from_inputs:
     alias: "iDeal LED: Bereich aus Dashboard-Eingaben malen"
     description: >-
