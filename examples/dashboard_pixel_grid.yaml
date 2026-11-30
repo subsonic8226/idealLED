@@ -46,43 +46,43 @@ views:
             show_name: false
             aspect_ratio: "1/1"
             tap_action: {action: perform-action, perform_action: input_text.set_value, target: {entity_id: input_text.ideal_led_color}, data: {value: "#ff0000"}}
-            styles: {card: ["background-color: #ff0000;", "border-radius: 50%;"]}
+            styles: {card: ["--ha-card-background: #ff0000;", "background-color: #ff0000;", "border-radius: 50%;"]}
           - type: custom:button-card
             icon: mdi:circle
             show_name: false
             aspect_ratio: "1/1"
             tap_action: {action: perform-action, perform_action: input_text.set_value, target: {entity_id: input_text.ideal_led_color}, data: {value: "#ff7f00"}}
-            styles: {card: ["background-color: #ff7f00;", "border-radius: 50%;"]}
+            styles: {card: ["--ha-card-background: #ff7f00;", "background-color: #ff7f00;", "border-radius: 50%;"]}
           - type: custom:button-card
             icon: mdi:circle
             show_name: false
             aspect_ratio: "1/1"
             tap_action: {action: perform-action, perform_action: input_text.set_value, target: {entity_id: input_text.ideal_led_color}, data: {value: "#ffff00"}}
-            styles: {card: ["background-color: #ffff00;", "border-radius: 50%;"]}
+            styles: {card: ["--ha-card-background: #ffff00;", "background-color: #ffff00;", "border-radius: 50%;"]}
           - type: custom:button-card
             icon: mdi:circle
             show_name: false
             aspect_ratio: "1/1"
             tap_action: {action: perform-action, perform_action: input_text.set_value, target: {entity_id: input_text.ideal_led_color}, data: {value: "#00ff00"}}
-            styles: {card: ["background-color: #00ff00;", "border-radius: 50%;"]}
+            styles: {card: ["--ha-card-background: #00ff00;", "background-color: #00ff00;", "border-radius: 50%;"]}
           - type: custom:button-card
             icon: mdi:circle
             show_name: false
             aspect_ratio: "1/1"
             tap_action: {action: perform-action, perform_action: input_text.set_value, target: {entity_id: input_text.ideal_led_color}, data: {value: "#0000ff"}}
-            styles: {card: ["background-color: #0000ff;", "border-radius: 50%;"]}
+            styles: {card: ["--ha-card-background: #0000ff;", "background-color: #0000ff;", "border-radius: 50%;"]}
           - type: custom:button-card
             icon: mdi:circle
             show_name: false
             aspect_ratio: "1/1"
             tap_action: {action: perform-action, perform_action: input_text.set_value, target: {entity_id: input_text.ideal_led_color}, data: {value: "#ffffff"}}
-            styles: {card: ["background-color: #ffffff;", "border-radius: 50%;"]}
+            styles: {card: ["--ha-card-background: #ffffff;", "background-color: #ffffff;", "border-radius: 50%;"]}
           - type: custom:button-card
             icon: mdi:circle
             show_name: false
             aspect_ratio: "1/1"
             tap_action: {action: perform-action, perform_action: input_text.set_value, target: {entity_id: input_text.ideal_led_color}, data: {value: "#000000"}}
-            styles: {card: ["background-color: #000000;", "border-radius: 50%;", "border: 1px solid #666;"]}
+            styles: {card: ["--ha-card-background: #000000;", "background-color: #000000;", "border-radius: 50%;", "border: 1px solid #666;"]}
       - type: markdown
         content: >-
           **So geht's:** 1) Farbe (Swatch oder Hex-Feld), Modus und Speed oben
@@ -158,6 +158,9 @@ views:
                 hold_action: loadFromLed(i),                 // Halten = von LED laden
                 styles: {
                   card: [
+                    // Themes faerben ha-card oft ueber die CSS-Variable (teilweise mit
+                    // !important) - deshalb BEIDE setzen, sonst gewinnt das Theme.
+                    '--ha-card-background: #' + (px[i] || '3a3a3a') + ';',
                     'background-color: #' + (px[i] || '3a3a3a') + ';',
                     'color: #ffffff;',
                     'border-radius: 6px;',
