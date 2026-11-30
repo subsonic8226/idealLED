@@ -93,8 +93,9 @@ data:
 ```
 
 - `pixels`: list of ranges. `from` is the first LED (0-based), `to` the last
-  (inclusive, defaults to `from`), `color` is `[r, g, b]` (0-255). A single LED
-  can be given as `{ led: 42, color: [255, 0, 0] }`. Each entry may also carry
+  (inclusive, defaults to `from`), `color` is `[r, g, b]` (0-255) or a hex
+  string `"#rrggbb"`. A single LED
+  can be given as `{ led: 42, color: "#ff0000" }`. Each entry may also carry
   its own `mode` and `speed` — mode and speed are per LED, not per call.
   LEDs that are not named keep their previously painted colour, mode and
   speed; the whole frame is re-sent on every call.
@@ -110,6 +111,63 @@ data:
   showing it is restored and re-asserted like any state, but it is not
   addressable through the effect dropdown or scenes. Save it as a pattern
   (below) to give it a name.
+
+### Quick command: paint LEDs straight from Developer Tools (no dashboard, no helpers)
+
+The fastest way into pixel mode is the flat service `ideal_led.set_pixel_range`
+- no YAML, no dashboard, no helper entities needed:
+
+1. **Developer Tools -> Actions**
+2. Pick **`ideal_led.set_pixel_range`** in the action dropdown
+3. Choose your strip in the **entity** picker (pre-filtered to this integration's `light` entities)
+4. Fill in the form: `from` / `to`, the **color picker**, `mode`, `speed`
+5. **Call action**
+
+In the YAML mode of the same dialog you can copy & paste complete commands:
+
+```yaml
+# whole 102-LED strip in one colour:
+action: ideal_led.set_pixel_range
+target:
+  entity_id: light.my_ideal_led
+data:
+  from: 0
+  to: 101
+  color: "#ff0000"   # hex string, or [255, 0, 0]
+  mode: solid        # solid | fade | flash
+  speed: 50
+```
+
+```yaml
+# several segments in ONE call (set_pixels), hex colours:
+action: ideal_led.set_pixels
+target:
+  entity_id: light.my_ideal_led
+data:
+  pixel_count: 102   # only needed if not set in the integration options
+  pixels:
+    - { from: 0,  to: 16,  color: "#ff0000" }
+    - { from: 17, to: 33,  color: "#ff7f00" }
+    - { from: 34, to: 50,  color: "#ffff00" }
+    - { from: 51, to: 67,  color: "#00ff00" }
+    - { from: 68, to: 84,  color: "#0000ff" }
+    - { from: 85, to: 101, color: "#ffffff" }
+```
+
+```yaml
+# everything off (black):
+action: ideal_led.set_pixel_range
+target:
+  entity_id: light.my_ideal_led
+data:
+  from: 0
+  to: 101
+  color: "#000000"
+```
+
+Tip: set the strip's LED count once per device in the integration's
+**Configure** dialog (`pixel_count`, default 100), then you never need
+`pixel_count` in a service call again.
 
 ### Named patterns: scenes and the UI dropdown
 
