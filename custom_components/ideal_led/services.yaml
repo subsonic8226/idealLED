@@ -15,16 +15,16 @@ set_pixels:
       required: true
       description: >-
         List of ranges. Each entry has from (first LED number, 0-based),
-        to (optional, last LED number, inclusive) and color [r, g, b]
-        (0-255), plus optional mode and speed for this range only
-        (defaults: the call-level mode/speed). LEDs that are not named
-        keep their previously painted colour, mode and speed.
+        to (optional, last LED number, inclusive) and color as [r, g, b]
+        (0-255) or hex string "#rrggbb", plus optional mode and speed for
+        this range only (defaults: the call-level mode/speed). LEDs that
+        are not named keep their previously painted colour, mode and speed.
       example:
         - from: 0
           to: 9
-          color: [255, 0, 0]
+          color: "#ff0000"
         - led: 50
-          color: [0, 255, 0]
+          color: "#00ff00"
           mode: flash
           speed: 80
       selector:
@@ -91,14 +91,15 @@ save_pattern:
       required: false
       description: >-
         List of ranges (like set_pixels); each entry may override mode and
-        speed for its own range. LEDs that are not named are saved as
-        black. Without this field the current framebuffer is saved.
+        speed for its own range, color as [r, g, b] or "#rrggbb".
+        LEDs that are not named are saved as black. Without this field the
+        current framebuffer is saved.
       example:
         - from: 0
           to: 24
-          color: [255, 0, 0]
+          color: "#ff0000"
         - led: 50
-          color: [0, 255, 0]
+          color: "#00ff00"
           mode: fade
           speed: 30
       selector:
@@ -188,8 +189,10 @@ set_pixel_range:
     color:
       name: Color
       required: false
-      description: RGB color (default white).
-      example: [255, 0, 0]
+      description: >-
+        RGB color (default white). In the UI this is a color picker; in YAML
+        mode pass [r, g, b] or a hex string like "#ff0000".
+      example: "#ff0000"
       selector:
         color_rgb:
     mode:

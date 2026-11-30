@@ -46,6 +46,34 @@ from homeassistant.helpers.dispatcher import async_dispatcher_connect
 LOGGER = logging.getLogger(__name__)
 PLATFORM_SCHEMA = PLATFORM_SCHEMA.extend({vol.Required(CONF_MAC): cv.string})
 
+
+def _color_to_rgb(value) -> tuple[int, int, int]:
+    """Normalise a colour to (r, g, b): accepts [r, g, b] or '#rrggbb' hex."""
+    if isinstance(value, str):
+        h = value.strip().lstrip("#")
+        if len(h) == 3:  # shorthand '#f00' -> 'ff0000'
+            h = "".join(c * 2 for c in h)
+        try:
+            if len(h) != 6:
+                raise ValueError
+            return tuple(int(h[i : i + 2], 16) for i in (0, 2, 4))
+        except ValueError:
+            raise ValueError(
+                f"color hex must be '#rrggbb', got: {value!r}"
+            ) from None
+    if isinstance(value, (list, tuple)) and len(value) == 3:
+        rgb = tuple(int(c) for c in value)
+        if any(c < 0 or c > 255 for c in rgb):
+            raise ValueError(f"color channels must be 0-255, got: {value!r}")
+        return rgb
+    raise ValueError(f"color must be [r, g, b] or '#rrggbb', got: {value!r}")
+
+
+def _color_field(value) -> list[int]:
+    """Service field validator: [r, g, b] (0-255) or '#rrggbb' hex string."""
+    return list(_color_to_rgb(value))
+
+
 # --- Pixel level service -----------------------------------------------------
 
 SERVICE_SET_PIXELS = "set_pixels"
@@ -87,11 +115,7 @@ SERVICE_SET_PIXEL_RANGE = "set_pixel_range"
 SET_PIXEL_RANGE_SCHEMA = {
     vol.Required("from"): vol.All(vol.Coerce(int), vol.Range(min=0, max=254)),
     vol.Optional("to"): vol.All(vol.Coerce(int), vol.Range(min=0, max=254)),
-    vol.Optional("color", default=[255, 255, 255]): vol.All(
-        cv.ensure_list,
-        [vol.All(vol.Coerce(int), vol.Range(min=0, max=255))],
-        vol.Length(min=3, max=3),
-    ),
+    vol.Optional("color", default=[255, 255, 255]): _color_field,
     vol.Optional("mode", default="solid"): vol.In(["solid", "fade", "flash"]),
     vol.Optional("speed", default=50): vol.All(
         vol.Coerce(int), vol.Range(min=1, max=100)
@@ -629,9 +653,7 @@ class IDEALLEDLight(LightEntity, RestoreEntity):
                     f"Each pixels entry needs 'from' (or 'led'), got: {item}"
                 )
             end = int(item.get("to", start))
-            color = item.get("color", [255, 255, 255])
-            if len(color) != 3:
-                raise ValueError(f"color must be [r, g, b], got: {color}")
+            color = _color_to_rgb(item.get("color", [255, 255, 255]))
             mode = item.get("mode")
             if mode is None:
                 mode_id = default_mode
@@ -642,9 +664,7 @@ class IDEALLEDLight(LightEntity, RestoreEntity):
                     )
                 mode_id = PIXEL_MODES[mode]
             speed = max(1, min(100, int(item.get("speed", default_speed))))
-            assignments.append(
-                (start, end, (int(color[0]), int(color[1]), int(color[2])), mode_id, speed)
-            )
+            assignments.append((start, end, color, mode_id, speed))
         for start, end, _rgb, _m, _s in assignments:
             if start > end or start < 0 or end >= count:
                 raise ValueError(
